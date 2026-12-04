@@ -7,7 +7,7 @@
 // - Images, fonts and National Dex data: saved the first time they load,
 //   then served from the saved copy.
 // ===========================================================
-const SHELL = "winterveil-shell-v1";
+const SHELL = "winterveil-shell-v2"; // v2: always re-check app files for updates
 const MEDIA = "winterveil-media-v1";
 const MAX_MEDIA = 600;           // cap on saved images / PokéAPI responses
 const NETWORK_TIMEOUT = 4000;    // ms before falling back to the saved copy
@@ -56,8 +56,14 @@ function timeout(ms) {
 /** Fresh from the network when possible; saved copy when offline or very slow. */
 async function networkFirst(request, cacheKey = request) {
   const cache = await caches.open(SHELL);
+  // Always ask GitHub whether the file changed. GitHub Pages lets browsers reuse a
+  // file for 10 minutes, which delayed published updates on his phone.
+  // ("no-cache" re-checks with a tiny request; unchanged files aren't downloaded again.)
+  const fresh = request.mode === "navigate"
+    ? new Request(request.url, { cache: "no-cache", credentials: "same-origin" })
+    : new Request(request, { cache: "no-cache" });
   try {
-    const response = await Promise.race([fetch(request), timeout(NETWORK_TIMEOUT)]);
+    const response = await Promise.race([fetch(fresh), timeout(NETWORK_TIMEOUT)]);
     if (response.ok) cache.put(cacheKey, response.clone());
     return response;
   } catch {

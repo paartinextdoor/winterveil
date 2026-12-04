@@ -7,7 +7,7 @@ const params = new URLSearchParams(location.search);
 export const CONFIG = {
   // Shown at the bottom of the Achievements tab. Change this date every time you
   // publish an update; if his phone shows the new date, the update reached it.
-  version: "2026-12-04",
+  version: "2026-12-04.2",
 
   // Shown in the Home greeting ("Good evening, ___").
   trainerName: "Jonathan",
