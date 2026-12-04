@@ -142,6 +142,13 @@ export function renderHome(root) {
       </div>
     </section>
 
+    ${store.isUnlocked(CONFIG.ending.pokemonId) ? `<section class="section">
+      <a class="card card--navy game-cta" href="#/game">
+        <span class="game-cta__icon" aria-hidden="true">🎁</span>
+        <span><b>Who's That Pokémon?</b><small>Harmona's Christmas game is waiting</small></span>
+      </a>
+    </section>` : ""}
+
     <section class="section">
       <div class="section__head">
         <h2 class="section__title">Recently Discovered</h2>

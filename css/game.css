@@ -1,0 +1,111 @@
+/* ==========================================================
+   Harmona's Christmas game: "Who's That Pokémon?"
+   ========================================================== */
+.wtp { display: grid; gap: 14px; }
+.wtp__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wtp__bar .eyebrow, .wtp__round { margin: 0; color: var(--forest-400); }
+.wtp__round { font-size: var(--fs-sm); font-weight: 900; color: var(--ink-2); }
+.wtp__bar-gap { width: 42px; }
+
+/* Intro */
+.wtp__intro { text-align: center; display: grid; justify-items: center; gap: 2px; }
+.wtp__harmona { width: 132px; aspect-ratio: 1; animation: art-float 5s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(241, 220, 165, 0.55), transparent 65%); border-radius: 50%; }
+.wtp__harmona--sm { width: 96px; }
+.wtp__title { font-size: 2.4rem; font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; color: var(--navy-800); }
+.wtp__sub { font-size: var(--fs-xs); font-weight: 900; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-500); margin-top: 6px; }
+.wtp__lead { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); max-width: 30ch; margin: 10px auto 0; text-align: center; }
+
+.wtp__modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wtp__mode { display: grid; gap: 2px; text-align: left; border: 0; cursor: pointer; transition: transform var(--t-fast) var(--ease-out); }
+.wtp__mode:active { transform: scale(0.97); }
+.wtp__mode b { font-size: var(--fs-lg); font-weight: 900; }
+.wtp__mode span { font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); }
+.wtp__mode small { margin-top: 8px; font-size: var(--fs-xs); font-weight: 800; color: var(--gold-700); }
+.wtp__mode--master { color: var(--ink-inverse); background: linear-gradient(160deg, var(--navy-600), var(--navy-900)); border-color: rgba(255,255,255,0.1); }
+.wtp__mode--master span { color: rgba(244, 248, 255, 0.7); }
+.wtp__mode--master small { color: var(--gold-300); }
+.wtp__credit { text-align: center; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); }
+.wtp__loading { display: grid; place-items: center; min-height: 50dvh; }
+
+/* Progress dots */
+.wtp__dots { display: flex; justify-content: center; gap: 6px; }
+.wtp__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ice-300); transition: transform var(--t-med) var(--ease-spring); }
+.wtp__dots i.is-now { background: var(--navy-700); transform: scale(1.35); }
+.wtp__dots i.is-right { background: var(--forest-400); }
+.wtp__dots i.is-wrong { background: var(--rose-500); }
+
+/* Stage: classic spotlight with rays */
+.wtp__stage {
+  position: relative; display: grid; place-items: center;
+  aspect-ratio: 1.15; border-radius: var(--r-xl); overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, var(--ice-100) 45%, var(--ice-300) 100%);
+  box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255,255,255,0.9);
+}
+.wtp__rays {
+  position: absolute; inset: -40%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.75) 0deg 9deg, transparent 9deg 22deg);
+  animation: rays-spin 30s linear infinite;
+}
+.wtp__stage.is-revealed .wtp__rays {
+  background: repeating-conic-gradient(from 0deg, rgba(241, 220, 165, 0.65) 0deg 9deg, transparent 9deg 22deg);
+}
+.wtp__mon {
+  position: relative; width: 72%; height: 82%; object-fit: contain;
+  filter: brightness(0) opacity(0.88);
+  transition: filter 500ms var(--ease-out), transform 600ms var(--ease-spring), opacity 300ms;
+  user-select: none; -webkit-user-drag: none;
+}
+.wtp__stage.is-loading .wtp__mon { opacity: 0; }
+.wtp__stage.is-loading::after { content: ""; position: absolute; width: 44px; height: 44px; border-radius: 50%;
+  border: 4px solid var(--ice-300); border-top-color: var(--gold-400); animation: spin 900ms linear infinite; }
+.wtp__stage.is-revealed .wtp__mon { filter: none; transform: scale(1.06); }
+
+.wtp__q { text-align: center; font-size: var(--fs-xl); font-weight: 900; color: var(--navy-800); min-height: 1.4em; }
+.wtp__q b { color: var(--gold-500); }
+.wtp__fav { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px;
+  font-size: var(--fs-xs); font-weight: 800; color: var(--gold-700); }
+.wtp__fav svg { width: 14px; height: 14px; fill: var(--gold-400); stroke: var(--gold-500); }
+
+/* Choices */
+.wtp__choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wtp__choice {
+  min-height: 54px; padding: 8px 10px; border-radius: var(--r-md);
+  border: 1px solid var(--glass-border); background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--fs-md); font-weight: 800; color: var(--ink); line-height: 1.15;
+  transition: transform var(--t-fast) var(--ease-out), background var(--t-fast), color var(--t-fast);
+}
+.wtp__choice:active:not(:disabled) { transform: scale(0.96); }
+.wtp__choice:disabled { cursor: default; }
+.wtp__choice.is-right { background: var(--forest-400); border-color: var(--forest-500); color: #fff; }
+.wtp__choice.is-wrong { background: var(--rose-500); border-color: var(--rose-500); color: #fff; animation: shake 420ms var(--ease-out); }
+.wtp__choices:has(.is-right) .wtp__choice:not(.is-right):not(.is-wrong) { opacity: 0.5; }
+
+/* Results */
+.wtp__result { display: grid; justify-items: center; text-align: center; gap: 2px; }
+.wtp__scoreline { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+.wtp__scoreline b { font-size: 3.6rem; font-weight: 900; line-height: 1; color: var(--navy-800); }
+.wtp__scoreline span { font-size: var(--fs-xl); font-weight: 800; color: var(--ink-3); }
+.wtp__rank { font-size: var(--fs-2xl); font-weight: 900; color: var(--gold-500); letter-spacing: -0.01em; }
+.wtp__best { margin-top: 6px; font-size: var(--fs-sm); font-weight: 800; color: var(--forest-500); }
+.wtp__found-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.wtp__found { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border-radius: var(--r-sm);
+  background: var(--glass); border: 1px solid var(--glass-border); }
+.wtp__found img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.wtp__found span { font-size: 0.625rem; font-weight: 800; text-align: center; line-height: 1.1; color: var(--ink-2);
+  width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wtp__found.is-miss img { filter: grayscale(1) opacity(0.5); }
+.wtp__actions { display: grid; gap: 10px; }
+.wtp [hidden] { display: none !important; }
+
+/* Entry points: Harmona's page + Home + ending */
+.game-cta { display: flex; align-items: center; gap: 14px; padding: 16px 18px; transition: transform var(--t-fast) var(--ease-out); }
+.game-cta:active { transform: scale(0.98); }
+.game-cta__icon { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; font-size: 1.4rem;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); }
+.game-cta b { display: block; font-weight: 900; }
+.game-cta small { display: block; font-size: var(--fs-sm); font-weight: 600; opacity: 0.75; }
+.ending__game { margin-top: 12px; animation: view-in 900ms calc(3400ms + var(--n) * 1100ms) var(--ease-out) both; }
+.ending__body.is-opening .ending__game { animation-delay: calc(1500ms + var(--n) * 1100ms); }

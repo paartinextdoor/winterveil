@@ -66,6 +66,10 @@ function unlockedBody(p) {
     ? `<a class="card card--navy letter-cta" href="#/ending">
          <span class="letter-cta__icon" aria-hidden="true">💌</span>
          <span><b>A message for you</b><small>Harmona brought something special.</small></span>
+       </a>
+       <a class="card card--navy game-cta" href="#/game">
+         <span class="game-cta__icon" aria-hidden="true">🎁</span>
+         <span><b>Who's That Pokémon?</b><small>Harmona's Christmas game${store.state.game.plays ? ` · Best ${Math.max(store.state.game.best, store.state.game.bestMaster)}/10` : ""}</small></span>
        </a>`
     : "";
 

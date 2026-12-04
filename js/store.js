@@ -16,6 +16,7 @@ const fresh = () => ({
   ending: null,        // { title, message[], signature } once unlocked with the Christmas code
   settings: { sound: true },
   facts: { cursor: 0, at: 0 }, // which fun fact Home shows; moves on each app visit
+  game: { best: 0, bestMaster: 0, plays: 0 }, // Harmona's "Who's That Pokémon?" Christmas game
 });
 
 function migrate(save) {
@@ -24,6 +25,7 @@ function migrate(save) {
   merged.favorites = { national: [], ...save.favorites };
   merged.settings = { sound: true, ...save.settings };
   merged.facts = { cursor: 0, at: 0, ...save.facts };
+  merged.game = { best: 0, bestMaster: 0, plays: 0, ...save.game };
   return merged;
 }
 
@@ -135,6 +137,16 @@ export const store = {
     if (state.seenEnding) return;
     state.seenEnding = true;
     commit();
+  },
+
+  /** Records a finished game. Returns true if it's a new best for that mode. */
+  saveGameScore(score, master) {
+    const key = master ? "bestMaster" : "best";
+    const isBest = score > state.game[key];
+    if (isBest) state.game[key] = score;
+    state.game.plays += 1;
+    commit();
+    return isBest;
   },
 
   dismissInstallHint() {

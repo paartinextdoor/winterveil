@@ -18,7 +18,8 @@ function letterHTML(m) {
     <h1 class="ending__title" id="ending-title">${esc(m.title)}</h1>
     <div class="ending__letter">${paragraphs}</div>
     ${m.signature ? `<p class="ending__sign">${esc(m.signature)}</p>` : ""}
-    <button class="btn btn--gold btn--lg btn--block ending__btn" data-done>${esc(CONFIG.ending.button)}</button>`;
+    <button class="btn btn--gold btn--lg btn--block ending__btn" data-done>${esc(CONFIG.ending.button)}</button>
+    <a class="btn btn--navy btn--lg btn--block ending__game" href="#/game">🎁 One more surprise…</a>`;
 }
 
 // Shown only if the message isn't on this device yet (e.g. Harmona was unlocked with ?dev).

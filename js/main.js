@@ -3,7 +3,7 @@
 // ===========================================================
 import { loadData } from "./data.js";
 import { store } from "./store.js";
-import { route, startRouter, rerender } from "./router.js";
+import { route, startRouter } from "./router.js";
 import { startSnow } from "./snow.js";
 import { renderHome } from "./screens/home.js";
 import { renderDex } from "./screens/dex.js";
@@ -12,6 +12,7 @@ import { renderGift } from "./screens/gift.js";
 import { renderAchievements } from "./screens/achievements.js";
 import { renderNationalDetail } from "./screens/national.js";
 import { renderEnding } from "./screens/ending.js";
+import { renderGame } from "./screens/game.js";
 import { renderMap } from "./screens/map.js";
 
 route(/^\/home$/, "home", renderHome);
@@ -20,6 +21,7 @@ route(/^\/dex\/(?<tab>national)$/, "dex", renderDex);
 route(/^\/dex\/national\/(?<nid>\d+)$/, "dex", renderNationalDetail);
 route(/^\/dex\/(?<id>W\d{3})$/, "dex", renderDetail);
 route(/^\/ending$/, "", renderEnding);
+route(/^\/game$/, "", renderGame);
 route(/^\/map(?:\/(?<id>W\d{3}))?$/, "home", renderMap);
 route(/^\/gift$/, "gift", renderGift);
 route(/^\/achievements$/, "achievements", renderAchievements);
@@ -51,7 +53,10 @@ async function boot() {
   store.nextVisit();
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return store.markSeen();
-    if (store.nextVisit() && location.hash.startsWith("#/home")) rerender();
+    // Back after 20+ minutes away: reload quietly. iPhone Home Screen apps often
+    // resume from memory without reloading, so this is what makes published
+    // updates (and the new fun facts) reach his phone. Progress is saved, so nothing is lost.
+    if (store.nextVisit()) location.reload();
   });
   startRouter(view);
 }
