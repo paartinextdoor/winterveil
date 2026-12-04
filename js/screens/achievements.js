@@ -83,7 +83,9 @@ export function renderAchievements(root) {
           <button class="btn btn--navy" data-dev="all">Unlock all Pokémon</button>
           <a class="btn btn--ghost" href="#/ending">Preview the ending</a>` : ""}
         <button class="btn btn--ghost" data-dev="reset">Reset all progress</button>
-      </div>` : ""}`;
+      </div>` : ""}
+
+    <p class="ndex-credit" style="margin-top:24px">Winterveil Pokédex · Version ${esc(CONFIG.version)}</p>`;
 
   requestAnimationFrame(() => requestAnimationFrame(() => {
     root.querySelectorAll("[data-w]").forEach((el) => (el.style.width = el.dataset.w + "%"));
